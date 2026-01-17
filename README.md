@@ -62,10 +62,12 @@ npm run lint
 src/
 ├── app/                    # App Router ページ
 │   ├── page.tsx           # ホームページ
-│   ├── layout.tsx         # ルートレイアウト
+│   ├── layout.tsx         # ルートレイアウト（共通メタデータ）
 │   ├── globals.css        # グローバルスタイル
 │   ├── icon.svg           # ファビコン
 │   ├── unix-converter/    # Unix時間変換ツール
+│   │   ├── page.tsx
+│   │   └── layout.tsx     # ページ固有メタデータ
 │   ├── url-encoder/       # URLエンコードツール
 │   ├── base64/            # Base64ツール
 │   ├── jwt/               # JWTデコードツール
