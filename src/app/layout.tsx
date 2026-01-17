@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "DevKit" }],
   creator: "DevKit",
-  metadataBase: new URL("https://devkit.example.com"),
+  metadataBase: new URL("https://devkit-web.pages.dev"),
 };
 
 export default function RootLayout({

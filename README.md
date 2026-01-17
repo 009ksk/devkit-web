@@ -1,6 +1,10 @@
 # DevKit
 
+[![Cloudflare Pages](https://img.shields.io/badge/Cloudflare%20Pages-deployed-orange)](https://devkit-web.pages.dev/)
+
 開発者向けの便利なユーティリティツール集です。
+
+**URL:** https://devkit-web.pages.dev/
 
 ## 機能
 
