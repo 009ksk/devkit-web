@@ -269,11 +269,24 @@ export default function UnixConverterPage() {
     return toDatetimeLocalValue(date, timezone);
   }, [unixTime, multiplier, timezone]);
 
-  // プリセットボタン用の関数（今日の0:00）
-  const setTodayStart = useCallback(() => {
-    const now = new Date();
-    // 選択中のタイムゾーンでの今日の0:00
-    const targetDate = new Date(now.toLocaleString("en-US", { timeZone: timezone }));
+  // プリセットボタン用の関数（その日の0:00）
+  // 日時が入力されている場合はその日の0:00、入力されていない場合は今日の0:00
+  const setDayStart = useCallback(() => {
+    let baseDate: Date;
+
+    if (unixTime.trim()) {
+      const num = Number(unixTime);
+      if (!isNaN(num)) {
+        baseDate = new Date(num * multiplier);
+      } else {
+        baseDate = new Date();
+      }
+    } else {
+      baseDate = new Date();
+    }
+
+    // 選択中のタイムゾーンでの0:00
+    const targetDate = new Date(baseDate.toLocaleString("en-US", { timeZone: timezone }));
     targetDate.setHours(0, 0, 0, 0);
     // タイムゾーンオフセットを適用
     const startOffsetMs = getTimezoneOffsetMs(targetDate, timezone);
@@ -284,7 +297,7 @@ export default function UnixConverterPage() {
     setUnixTime(unixValue.toString());
     setRfc3339Time(formatWithTimezone(adjustedDate, timezone));
     setError(null);
-  }, [timezone, multiplier]);
+  }, [timezone, multiplier, unixTime]);
 
   // 現在の入力値に対して時間を加減算する関数
   const adjustTime = useCallback(
@@ -417,10 +430,10 @@ export default function UnixConverterPage() {
               現在時刻
             </button>
             <button
-              onClick={setTodayStart}
+              onClick={setDayStart}
               className="rounded-lg bg-zinc-100 px-4 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
             >
-              今日の0:00
+              0:00
             </button>
           </div>
 
