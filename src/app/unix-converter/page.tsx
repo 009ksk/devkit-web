@@ -45,15 +45,16 @@ function formatWithTimezone(date: Date, timezone: string): string {
     timeZone: timezone,
     hour: "2-digit",
     hour12: false,
-  });
+  }).padStart(2, "0");
   const minute = date.toLocaleString("en-GB", {
     timeZone: timezone,
     minute: "2-digit",
-  });
+  }).padStart(2, "0");
   const second = date.toLocaleString("en-GB", {
     timeZone: timezone,
     second: "2-digit",
-  });
+  }).padStart(2, "0");
+  const millisecond = String(date.getMilliseconds()).padStart(3, "0");
 
   const offsetMs = getTimezoneOffsetMs(date, timezone);
   const offsetHours = Math.floor(Math.abs(offsetMs) / (60 * 60 * 1000));
@@ -63,7 +64,7 @@ function formatWithTimezone(date: Date, timezone: string): string {
   const offsetSign = offsetMs >= 0 ? "+" : "-";
   const offsetStr = `${offsetSign}${String(offsetHours).padStart(2, "0")}:${String(offsetMinutes).padStart(2, "0")}`;
 
-  return `${year}-${month}-${day}T${hour}:${minute}:${second}${offsetStr}`;
+  return `${year}-${month}-${day}T${hour}:${minute}:${second}.${millisecond}${offsetStr}`;
 }
 
 function getTimezoneOffsetMs(date: Date, timezone: string): number {
