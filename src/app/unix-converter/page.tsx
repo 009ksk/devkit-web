@@ -475,6 +475,22 @@ export default function UnixConverterPage() {
                   <Plus className="h-4 w-4" />
                 </button>
               </div>
+              {/* 10 Minutes */}
+              <div className="flex items-center overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-700">
+                <button
+                  onClick={() => adjustTime(-10 * 60 * 1000)}
+                  className="flex h-9 w-9 items-center justify-center bg-zinc-50 text-zinc-600 transition-colors hover:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-700"
+                >
+                  <Minus className="h-4 w-4" />
+                </button>
+                <span className="px-3 text-sm font-medium text-zinc-700 dark:text-zinc-300">10分</span>
+                <button
+                  onClick={() => adjustTime(10 * 60 * 1000)}
+                  className="flex h-9 w-9 items-center justify-center bg-zinc-50 text-zinc-600 transition-colors hover:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-700"
+                >
+                  <Plus className="h-4 w-4" />
+                </button>
+              </div>
               {/* Minutes */}
               <div className="flex items-center overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-700">
                 <button
