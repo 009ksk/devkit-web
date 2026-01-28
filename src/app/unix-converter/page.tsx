@@ -299,6 +299,37 @@ export default function UnixConverterPage() {
     setError(null);
   }, [timezone, multiplier, unixTime]);
 
+  // プリセットボタン用の関数（その時間の0分）
+  // 日時が入力されている場合はその時間の0分、入力されていない場合は現在時刻の0分
+  const setHourStart = useCallback(() => {
+    let baseDate: Date;
+
+    if (unixTime.trim()) {
+      const num = Number(unixTime);
+      if (!isNaN(num)) {
+        baseDate = new Date(num * multiplier);
+      } else {
+        baseDate = new Date();
+      }
+    } else {
+      baseDate = new Date();
+    }
+
+    // 選択中のタイムゾーンでのその時間の0分
+    const targetDate = new Date(baseDate.toLocaleString("en-US", { timeZone: timezone }));
+    const currentHour = targetDate.getHours();
+    targetDate.setHours(currentHour, 0, 0, 0);
+    // タイムゾーンオフセットを適用
+    const startOffsetMs = getTimezoneOffsetMs(targetDate, timezone);
+    const startLocalOffsetMs = targetDate.getTimezoneOffset() * -60 * 1000;
+    const adjustedDate = new Date(targetDate.getTime() - startOffsetMs + startLocalOffsetMs);
+
+    const unixValue = Math.floor(adjustedDate.getTime() / multiplier);
+    setUnixTime(unixValue.toString());
+    setRfc3339Time(formatWithTimezone(adjustedDate, timezone));
+    setError(null);
+  }, [timezone, multiplier, unixTime]);
+
   // 現在の入力値に対して時間を加減算する関数
   const adjustTime = useCallback(
     (deltaMs: number) => {
@@ -434,6 +465,12 @@ export default function UnixConverterPage() {
               className="rounded-lg bg-zinc-100 px-4 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
             >
               0:00
+            </button>
+            <button
+              onClick={setHourStart}
+              className="rounded-lg bg-zinc-100 px-4 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
+            >
+              :00
             </button>
           </div>
 
